@@ -1,0 +1,9 @@
+{
+  "name": "OpenCut Studio",
+  "short_name": "OpenCut",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111016",
+  "theme_color": "#17151d",
+  "description": "Editor de vídeo livre com timeline multifaixa e exportação MP4."
+}

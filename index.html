@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151d"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./src/styles.css"><title>OpenCut Studio 0.2</title>
+</head>
+<body>
+<div id="setup" class="setup-screen"><div class="setup-card">
+  <div class="brand-mark">OC</div><p class="eyebrow">EDITOR CRIATIVO • VERSÃO 0.2</p>
+  <h1>OpenCut <span>Studio</span></h1><p class="muted">Edição multifaixa, direção artística e renderização MP4.</p>
+  <label class="field-label" for="styleSelect">Direção artística</label>
+  <select id="styleSelect"><option value="surrealismo" selected>Surrealismo</option><option value="dreamcore">Dreamcore</option><option value="minimalismo">Minimalismo</option><option value="popart">Pop Art</option></select>
+  <div class="algorithm-choice"><div><strong>Algoritmo de edição</strong><small>Recomendações criativas antes e durante o projeto.</small></div><label class="switch"><input id="algorithmToggle" type="checkbox" checked><span></span></label></div>
+  <button id="createProject" class="primary wide">Criar projeto</button><p class="tiny">Padrão: Surrealismo + algoritmo ativado.</p>
+</div></div>
+
+<main id="app" class="app-shell hidden">
+<header class="topbar"><div class="brand"><span class="brand-mark small">OC</span><strong>OpenCut <span>Studio</span></strong><span class="version">0.2</span></div>
+<div class="project-meta"><span class="live-dot"></span><span id="projectStyle">SURREALISMO</span><span class="muted">/</span><span id="algorithmStatus">Algoritmo ativado</span></div>
+<div class="top-actions"><button id="saveProject" class="ghost">Salvar estrutura</button><button id="exportMp4" class="primary">Exportar MP4</button><button id="newProject" class="ghost">Novo</button></div></header>
+
+<section class="workspace">
+<aside class="sidebar panel"><div class="panel-heading"><h2>Biblioteca de mídia</h2><span id="mediaCount" class="count">0</span></div>
+<label class="import-zone" for="mediaInput"><span class="upload-icon">＋</span><strong>Importar arquivos</strong><small>Vídeo e áudio • múltiplos arquivos</small></label><input id="mediaInput" type="file" accept="video/*,audio/*" multiple hidden>
+<div id="mediaList" class="media-list"><p class="empty-note">Importe arquivos para começar.</p></div>
+<div class="divider"></div><div class="panel-heading"><h3>Adicionar à timeline</h3></div>
+<label class="field-label compact-label" for="targetTrack">Faixa de destino</label><select id="targetTrack"><option value="v1">Vídeo 1</option><option value="v2">Vídeo 2</option><option value="a1">Áudio 1</option><option value="a2">Áudio 2</option></select>
+<button id="addToTimeline" class="secondary wide" disabled>Adicionar selecionado</button>
+<p class="tiny">Selecione um arquivo e escolha a faixa de destino.</p></aside>
+
+<section class="center-column">
+<div class="preview-panel panel"><div class="panel-heading"><h2>Pré-visualização</h2><span id="previewLabel" class="muted">Selecione um clipe</span></div>
+<div class="preview-stage"><div id="previewPlaceholder" class="preview-placeholder"><div class="play-symbol">▶</div><strong>Prévia do clipe selecionado</strong><small>A composição final será renderizada na exportação.</small></div><video id="videoPreview" playsinline controls></video><audio id="audioPreview" controls></audio></div>
+<div class="transport"><button id="playButton" class="round-button">▶</button><span id="timeReadout" class="timecode">00:00.00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><button id="splitButton" class="ghost compact" disabled>Dividir</button></div></div>
+
+<div class="timeline-panel panel"><div class="panel-heading"><div><h2>Timeline multifaixa</h2><p class="tiny no-margin">Arraste clipes entre faixas e horizontalmente para posicioná-los.</p></div><div class="timeline-actions"><button id="addVideoTrack" class="ghost compact">＋ Vídeo</button><button id="addAudioTrack" class="ghost compact">＋ Áudio</button><button id="removeClip" class="ghost compact danger-text" disabled>Remover clipe</button></div></div>
+<div class="timeline-ruler-wrap"><div class="track-label ruler-label">TEMPO</div><div id="ruler" class="timeline-ruler"></div></div>
+<div id="timelineTracks" class="timeline-tracks"><p class="empty-note">Adicione mídia à timeline para começar.</p></div>
+<div class="clip-controls"><div class="clip-control"><label for="clipStart">Posição na timeline (s)</label><input id="clipStart" type="number" min="0" step=".1" disabled></div><div class="clip-control"><label for="trimStart">Início da fonte (s)</label><input id="trimStart" type="number" min="0" step=".1" disabled></div><div class="clip-control"><label for="trimEnd">Fim da fonte (s)</label><input id="trimEnd" type="number" min="0" step=".1" disabled></div><button id="applyClipEdit" class="secondary compact" disabled>Aplicar</button></div>
+</div>
+</section>
+
+<aside class="inspector panel"><div class="panel-heading"><h2>Direção artística</h2><span class="spark">✳</span></div><div id="styleChip" class="style-chip">SURREALISMO</div><p id="styleDescription" class="muted small-copy"></p><div class="divider"></div>
+<div class="panel-heading"><h3>Recomendações</h3><span class="tiny">IDEIAS</span></div><div id="recommendations" class="recommendations"></div><div id="algorithmNote" class="algorithm-note"></div>
+<div class="divider"></div><div class="panel-heading"><h3>Inspetor do clipe</h3></div><div id="clipInspector" class="clip-inspector"><p class="empty-note">Selecione um clipe.</p></div>
+<div class="divider"></div><div class="panel-heading"><h3>Exportação</h3></div><label class="field-label compact-label" for="exportQuality">Qualidade</label><select id="exportQuality"><option value="fast">Rápida • 720p</option><option value="balanced" selected>Equilibrada • 1080p</option><option value="high">Alta • 1080p</option></select><p class="tiny">MP4 H.264 + AAC. Renderização local no navegador via FFmpeg.wasm.</p></aside>
+</section>
+<footer class="statusbar"><span>● Projeto local</span><span id="statusMessage">Pronto</span><span id="exportProgress">Exportação não iniciada</span><span>GPL-3.0 • Sem anúncios</span></footer>
+</main>
+<script type="module" src="./src/app.js"></script>
+</body></html>
